@@ -1,60 +1,82 @@
-# Template: Python - Minimal
+# Fresh News 2.0
 
-This template leverages the new [Python framework](https://github.com/robocorp/robocorp), the [libraries](https://github.com/robocorp/robocorp/blob/master/docs/README.md#python-libraries) from to same project as well.
+RPA solution developed as part of the Fresh News 2.0 technical assessment by Thoughtful Automation. The robot collects news articles from [Associated Press](https://apnews.com/) based on configurable search criteria and generates an Excel report with article metadata, images, and text analysis.
 
-The template provides you with the basic structure of a Python project: logging out of the box and controlling your tasks without fiddling with the base Python stuff. The environment contains the most used libraries, so you do not have to start thinking about those right away. 
+## Technical Assessment
 
-👉 Other templates are available as well via our tooling and on our [Portal](https://robocorp.com/portal/tag/template)
+The original challenge requirements are documented in [ASSESSMENT.md](ASSESSMENT.md).
 
-## Running
+## Dev Stack
 
-#### VS Code
-1. Get [Robocorp Code](https://robocorp.com/docs/developer-tools/visual-studio-code/extension-features) -extension for VS Code.
-1. You'll get an easy-to-use side panel and powerful command-palette commands for running, debugging, code completion, docs, etc.
+* [Python 3.10](https://www.python.org/downloads/)
+* [Robocorp](https://github.com/robocorp/robocorp)
+* [RPA Framework](https://rpaframework.org/)
+* [Selenium](https://www.selenium.dev/)
+* [RCC](https://github.com/robocorp/rcc)
 
-#### Command line
+## Features
 
-1. [Get RCC](https://github.com/robocorp/rcc?tab=readme-ov-file#getting-started)
-1. Use the command: `rcc run`
+* Automated news search, filtering, and pagination.
+* Configurable search phrase, categories, and time period.
+* Extraction of article titles, publication dates, and descriptions.
+* Image collection with SHA-1-based filenames.
+* Search phrase occurrence counting.
+* Monetary amount detection using regular expressions.
+* Excel report generation.
+* Exception handling, retry mechanisms, and logging.
 
-## Results
+## Input Parameters
 
-🚀 After running the bot, check out the `log.html` under the `output` -folder.
+The input parameters are provided through Robocorp Work Items.
 
-## Dependencies
+Example: [work-items.json](devdata/work-items-in/test_parameters/work-items.json).
 
-We strongly recommend getting familiar with adding your dependencies in [conda.yaml](conda.yaml) to control your Python dependencies and the whole Python environment for your automation.
+```json
+[
+  {
+    "payload": {
+      "search_phrase": "Elon Musk",
+      "categories": "Stories,Videos",
+      "months": 2
+    },
+    "files": {}
+  }
+]
+```
 
-<details>
-  <summary>🙋‍♂️ "Why not just pip install...?"</summary>
+* `search_phrase`: Phrase used to search for news articles.
+* `categories`: Comma-separated list of news categories.
+* `months`: Number of calendar months to consider, including the current month. Both `0` and `1` represent the current month only.
 
-Think of [conda.yaml](conda.yaml) as an equivalent of the requirements.txt, but much better. 👩‍💻 With `conda.yaml`, you are not just controlling your PyPI dependencies; you control the complete Python environment, which makes things repeatable and easy.
+## Local Run
 
-👉 You will probably need to run your code on another machine quite soon, so by using `conda.yaml`:
-- You can avoid `Works on my machine` -cases
-- You do not need to manage Python installations on all the machines
-- You can control exactly which version of Python your automation will run on 
-  - You'll also control the pip version to avoid dep. resolution changes
-- No need for venv, pyenv, ... tooling and knowledge sharing inside your team.
-- Define dependencies in conda.yaml, let our tooling do the heavy lifting.
-- You get all the content of [conda-forge](https://prefix.dev/channels/conda-forge) without any extra tooling
+Install [RCC](https://github.com/robocorp/rcc#installation) and run:
 
-> Dive deeper with [these](https://github.com/robocorp/rcc/blob/master/docs/recipes.md#what-is-in-condayaml) resources.
+```shell
+rcc run
+```
 
-</details>
-<br/>
+Alternatively, use the Robocorp extension for Visual Studio Code and select the provided Work Item as input.
 
-> The full power of [rpaframework](https://robocorp.com/docs/python/rpa-framework) -libraries is also available on Python as a backup while we implement the new Python libraries.
+The Python environment and dependencies are managed through [conda.yaml](conda.yaml).
 
-## What now?
+## Output
 
-🚀 Now, go get'em
+The generated artifacts are stored in the `output/` directory:
 
-Start writing Python and remember that the AI/LLM's out there are getting really good and creating Python code specifically.
+* `apnews.xlsx`: Excel report containing the collected news data.
+* `*.png`: Images associated with the collected articles.
+* `geckodriver.log`: Firefox WebDriver execution log.
+* `log.html`: Robocorp execution log.
 
-👉 Try out [Robocorp ReMark 💬](https://chat.robocorp.com)
+## Notes
 
-For more information, do not forget to check out the following:
-- [Robocorp Documentation -site](https://robocorp.com/docs)
-- [Portal for more examples](https://robocorp.com/portal)
-- Follow our main [robocorp -repository](https://github.com/robocorp/robocorp) as it is the main location where we developed the libraries and the framework.
+* The automation uses Python and Selenium through RPA Framework without relying on Robot Framework syntax.
+* News collection is performed through browser automation rather than direct HTTP requests or news APIs.
+* Firefox runs in headless mode.
+* Retry mechanisms handle common Selenium exceptions, including stale element references and intercepted clicks.
+* The project was originally developed in July 2024. Changes to the Associated Press website may require updates to the browser automation logic.
+
+## License
+
+[Apache License 2.0](LICENSE).
